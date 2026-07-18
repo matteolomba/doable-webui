@@ -1,0 +1,15 @@
+[Unit]
+Description=Doable Rclone Sync Service
+After=network.target
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=10
+# Adjust WorkingDirectory to where your doable-webui project is located
+WorkingDirectory=/home/user/doable-webui
+ExecStart=/bin/bash ./rclone_sync.sh
+# Ensure the script has execute permissions: chmod +x rclone_sync.sh
+
+[Install]
+WantedBy=multi-user.target
